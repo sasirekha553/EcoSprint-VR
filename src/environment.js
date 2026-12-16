@@ -110,9 +110,6 @@ export function buildEnvironment(scene, loadedModels, labelsLayer) {
   });
   labelsLayer?.appendChild(homeDomLabel);
 
-  // Place Downloaded Scenery OUTSIDE the playable arena
-  placeScenery(scene, loadedModels);
-
   // Build 3 Interactive Dustbins at the far end
   const bins = [];
   for (const def of BIN_DEFS) {
@@ -214,10 +211,9 @@ export function buildEnvironment(scene, loadedModels, labelsLayer) {
   return { bins, homeRing, homeLabel, homeDomLabel };
 }
 
-function placeScenery(scene, loadedModels) {
-  const addStatic = (key, targetSize, pos, rotY = 0) => {
-    const raw = loadedModels.get(`scenery:${key}`);
-    if (!raw) return;
+export function placeSceneryItem(scene, key, raw) {
+  if (!raw) return;
+  const addStatic = (targetSize, pos, rotY = 0) => {
     const m = normalizeModel(raw.clone(), targetSize, true);
     m.position.copy(pos);
     m.rotation.y = rotY;
@@ -227,32 +223,28 @@ function placeScenery(scene, loadedModels) {
     scene.add(m);
   };
 
-  // European building facades framing the back & far sides
-  addStatic('buildings', 18, new THREE.Vector3(-12, 0, -24), 0.12);
-  addStatic('buildings', 18, new THREE.Vector3(12, 0, -24), -0.12);
-
-  // Park Benches along outer walkway borders
-  addStatic('benchModern', 2.6, new THREE.Vector3(-8.2, 0, 1.5), Math.PI / 2);
-  addStatic('benchClassic', 2.5, new THREE.Vector3(8.2, 0, 1.5), -Math.PI / 2);
-  addStatic('benchClassic', 2.5, new THREE.Vector3(-8.2, 0, -5.5), Math.PI / 2);
-  addStatic('benchModern', 2.6, new THREE.Vector3(8.2, 0, -5.5), -Math.PI / 2);
-
-  // Trees & Palms framing the green verges
-  const treeSpots = [
-    [-10.2, -11.5], [10.2, -11.5],
-    [-10.8, -2.0], [10.8, -2.0],
-    [-10.5, 6.2], [10.5, 6.2],
-  ];
-  treeSpots.forEach(([x, z], idx) => {
-    const key = idx % 2 === 0 ? 'tree' : 'palm';
-    addStatic(key, key === 'palm' ? 7.2 : 6.4, new THREE.Vector3(x, 0, z), idx * 1.1);
-  });
-
-  // Grass patches along outer edges
-  const grassSpots = [
-    [-8.8, -9], [8.8, -9], [-8.8, 4.2], [8.8, 4.2], [-9.2, -14.5], [9.2, -14.5],
-  ];
-  grassSpots.forEach(([x, z], idx) => {
-    addStatic('grass', 3.4, new THREE.Vector3(x, 0, z), idx * 0.8);
-  });
+  if (key === 'buildings') {
+    addStatic(18, new THREE.Vector3(-12, 0, -24), 0.12);
+    addStatic(18, new THREE.Vector3(12, 0, -24), -0.12);
+  } else if (key === 'benchModern') {
+    addStatic(2.6, new THREE.Vector3(-8.2, 0, 1.5), Math.PI / 2);
+    addStatic(2.6, new THREE.Vector3(8.2, 0, -5.5), -Math.PI / 2);
+  } else if (key === 'benchClassic') {
+    addStatic(2.5, new THREE.Vector3(8.2, 0, 1.5), -Math.PI / 2);
+    addStatic(2.5, new THREE.Vector3(-8.2, 0, -5.5), Math.PI / 2);
+  } else if (key === 'tree') {
+    [[-10.2, -11.5], [-10.8, -2.0], [-10.5, 6.2]].forEach(([x, z], idx) => {
+      addStatic(6.4, new THREE.Vector3(x, 0, z), idx * 1.1);
+    });
+  } else if (key === 'palm') {
+    [[10.2, -11.5], [10.8, -2.0], [10.5, 6.2]].forEach(([x, z], idx) => {
+      addStatic(7.2, new THREE.Vector3(x, 0, z), idx * 1.1);
+    });
+  } else if (key === 'grass') {
+    [[-8.8, -9], [8.8, -9], [-8.8, 4.2], [8.8, 4.2], [-9.2, -14.5], [9.2, -14.5]].forEach(
+      ([x, z], idx) => {
+        addStatic(3.4, new THREE.Vector3(x, 0, z), idx * 0.8);
+      }
+    );
+  }
 }

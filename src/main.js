@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import {
   WASTE_DEFS,
   loadAllModels,
+  loadSceneryModels,
   normalizeModel,
 } from './assets.js';
 import { createNameLabel, createDOMLabel, createVRScoreboard } from './labels.js';
 import { ParticleSystem } from './particles.js';
 import { HumanRunner, RUNNER_STATES } from './runner.js';
-import { buildEnvironment, HOME_POSITION } from './environment.js';
+import { buildEnvironment, placeSceneryItem, HOME_POSITION } from './environment.js';
 import { soundFX } from './audio.js';
 
 // DOM refs
@@ -70,6 +71,18 @@ scene.add(cameraRig);
 const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 160);
 camera.position.set(0, 4.15, 0);
 cameraRig.add(camera);
+
+function isPortraitScreen() {
+  return window.innerWidth / Math.max(1, window.innerHeight) < 0.85;
+}
+
+function applyCameraProjection() {
+  const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+  camera.aspect = aspect;
+  camera.fov = aspect < 0.85 ? 72 : 56;
+  camera.updateProjectionMatrix();
+}
+applyCameraProjection();
 
 // Desktop look angles
 let desktopYaw = 0;
@@ -660,8 +673,7 @@ async function setupVRButton() {
 }
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  applyCameraProjection();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
@@ -751,17 +763,20 @@ function updateHoverVisuals(elapsed) {
 function updateDesktopCamera(dt) {
   if (renderer.xr.isPresenting) return;
   const mode = CAMERA_MODES[cameraModeIdx];
+  const portrait = isPortraitScreen();
 
   if (mode === 'vr-eye') {
-    cameraRig.position.lerp(new THREE.Vector3(0, 0, 10.2), Math.min(1, dt * 6));
-    camera.position.lerp(new THREE.Vector3(0, 4.15, 0), Math.min(1, dt * 6));
+    const rigZ = portrait ? 11.8 : 10.2;
+    const camY = portrait ? 5.6 : 4.15;
+    cameraRig.position.lerp(new THREE.Vector3(0, 0, rigZ), Math.min(1, dt * 6));
+    camera.position.lerp(new THREE.Vector3(0, camY, 0), Math.min(1, dt * 6));
     camera.rotation.order = 'YXZ';
     camera.rotation.y = desktopYaw;
-    camera.rotation.x = desktopPitch;
+    camera.rotation.x = portrait && desktopPitch === -0.31 ? -0.36 : desktopPitch;
     camera.rotation.z = 0;
   } else if (mode === 'overview') {
     cameraRig.position.lerp(new THREE.Vector3(0, 0, 0), Math.min(1, dt * 5));
-    camera.position.lerp(new THREE.Vector3(0, 12.2, 11.2), Math.min(1, dt * 5));
+    camera.position.lerp(new THREE.Vector3(0, portrait ? 15.5 : 12.2, portrait ? 13.5 : 11.2), Math.min(1, dt * 5));
     camera.lookAt(0, 0.4, -2.5);
   } else if (mode === 'follow' && runner) {
     const rp = runner.group.position;
@@ -866,6 +881,11 @@ async function init() {
 
   // Go straight into the game with no start text box!
   startGame();
+
+  // Stream background park scenery (trees, benches, buildings) without delaying start
+  loadSceneryModels((key, raw) => {
+    placeSceneryItem(scene, key, raw);
+  });
 }
 
 init();

@@ -24,6 +24,8 @@ html, body, #app {
   background: #060b14;
   color: var(--text);
   font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 #game-canvas {
@@ -31,6 +33,7 @@ html, body, #app {
   width: 100%;
   height: 100%;
   cursor: crosshair;
+  touch-action: none;
 }
 
 .hidden {
@@ -554,4 +557,96 @@ html, body, #app {
 @keyframes popIn {
   from { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
   to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+@media (max-width: 760px) {
+  #hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hud-panel {
+    padding: 6px 10px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .hud-left, .hud-center {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .hud-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .stat-block {
+    min-width: 40px;
+  }
+
+  .stat-label {
+    font-size: 9px;
+  }
+
+  .stat-value, .timer-value {
+    font-size: 16px;
+  }
+
+  .hud-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
+  .world-label {
+    font-size: 10px;
+    padding: 3px 7px;
+    border-width: 1.5px;
+    gap: 4px;
+  }
+
+  .world-label .wl-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .world-label.bin-label {
+    padding: 4px 8px;
+    border-radius: 9px;
+  }
+
+  .world-label.bin-label .wl-main {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .world-label.bin-label .wl-sub {
+    font-size: 8px;
+  }
+
+  #status-bar {
+    bottom: 10px;
+    width: 94vw;
+  }
+
+  .status-message {
+    font-size: 12px;
+    padding: 7px 14px;
+  }
+
+  .carrying-badge {
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+
+  .feedback-toast {
+    top: 122px;
+    font-size: 13px;
+    padding: 8px 14px;
+    max-width: 92vw;
+    text-align: center;
+  }
 }

@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Eco Runner VR — Waste Sorting Game</title>
-  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="stylesheet" href="./src/style.css" />
   <script type="importmap">
     {
       "imports": {
-        "three": "/node_modules/three/build/three.module.js",
-        "three/addons/": "/node_modules/three/examples/jsm/"
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
       }
     }
   </script>
@@ -18,7 +18,7 @@
   <div id="app">
     <canvas id="game-canvas"></canvas>
 
-    <!-- Crisp Non-Blocking Screen-Projected Name Labels (Desktop) -->
+    <!-- Crisp Non-Blocking Screen-Projected Name Labels -->
     <div id="labels-layer" aria-hidden="true"></div>
 
     <!-- VR Visor Frame -->
@@ -100,7 +100,7 @@
         <span id="carrying-text">Carrying: —</span>
       </div>
       <div id="status-message" class="status-message">
-        Click any waste to pick up!
+        Tap any waste to pick up!
       </div>
     </div>
 
@@ -138,6 +138,6 @@
     </div>
   </div>
 
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
