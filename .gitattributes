@@ -1,1 +1,5 @@
 3D/paper_tissue_box.glb filter=lfs diff=lfs merge=lfs -text
+3D/electronic[[:space:]].glb filter=lfs diff=lfs merge=lfs -text
+3D/15th_-_fall__banana_peel.glb filter=lfs diff=lfs merge=lfs -text
+3D/realistic_grass.glb filter=lfs diff=lfs merge=lfs -text
+3D/free_sowjet_lamp__ussr_electronics.glb filter=lfs diff=lfs merge=lfs -text
