@@ -3,3 +3,11 @@
 3D/15th_-_fall__banana_peel.glb filter=lfs diff=lfs merge=lfs -text
 3D/realistic_grass.glb filter=lfs diff=lfs merge=lfs -text
 3D/free_sowjet_lamp__ussr_electronics.glb filter=lfs diff=lfs merge=lfs -text
+3D/tomato.glb filter=lfs diff=lfs merge=lfs -text
+3D/bench_model_free.glb filter=lfs diff=lfs merge=lfs -text
+3D/classic_park_bench_low_poly.glb filter=lfs diff=lfs merge=lfs -text
+3D/european_building_facades.glb filter=lfs diff=lfs merge=lfs -text
+3D/green[[:space:]]bin.glb filter=lfs diff=lfs merge=lfs -text
+3D/nokia_3310_retro_electronics_challenge.glb filter=lfs diff=lfs merge=lfs -text
+3D/palm_trees.glb filter=lfs diff=lfs merge=lfs -text
+3D/realistic_tree.glb filter=lfs diff=lfs merge=lfs -text
