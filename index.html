@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco Runner VR — Waste Sorting Game</title>
+  <link rel="stylesheet" href="/src/style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Crisp Non-Blocking Screen-Projected Name Labels (Desktop) -->
+    <div id="labels-layer" aria-hidden="true"></div>
+
+    <!-- VR Visor Frame -->
+    <div id="vr-visor-overlay" aria-hidden="true">
+      <div class="visor-corner tl"></div>
+      <div class="visor-corner tr"></div>
+      <div class="visor-corner bl"></div>
+      <div class="visor-corner br"></div>
+      <div id="reticle"></div>
+    </div>
+
+    <!-- Compact Loading Pill (auto-dismisses straight into game) -->
+    <div id="loading-pill" class="loading-pill">
+      <div class="loading-pill-top">
+        <span class="loading-dot"></span>
+        <span id="loading-text">Loading 3D VR Arena... 0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- In-Game HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-panel hud-left">
+        <div class="stat-block">
+          <span class="stat-label">SCORE</span>
+          <span id="hud-score" class="stat-value">0</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <span class="stat-label">SORTED</span>
+          <span id="hud-sorted" class="stat-value">0 / 14</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-block">
+          <span class="stat-label">STREAK</span>
+          <span id="hud-streak" class="stat-value">x0</span>
+        </div>
+      </div>
+
+      <div class="hud-panel hud-center" id="timer-panel">
+        <div class="timer-top-row">
+          <span class="stat-label">TIME</span>
+          <div class="timer-mini-opts" id="timer-options" title="Restart with selected timer">
+            <button type="button" class="mini-opt" data-seconds="120">2m</button>
+            <button type="button" class="mini-opt active" data-seconds="150">2:30</button>
+            <button type="button" class="mini-opt" data-seconds="180">3m</button>
+          </div>
+        </div>
+        <span id="hud-timer" class="stat-value timer-value">02:30</span>
+        <div class="timer-bar-track">
+          <div id="timer-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-panel hud-right">
+        <div class="stat-block mistakes-block">
+          <span class="stat-label">WRONG (2 = OUT)</span>
+          <div id="mistakes-pips" class="mistakes-pips">
+            <span class="pip" id="pip-1" title="Mistake 1"></span>
+            <span class="pip" id="pip-2" title="Mistake 2"></span>
+            <span id="hud-mistakes-text" class="mistakes-num">0 / 2</span>
+          </div>
+        </div>
+        <div class="hud-controls">
+          <button id="btn-camera" class="hud-btn" title="Switch Camera View">VR View</button>
+          <button id="btn-restart-hud" class="hud-btn" title="Restart Game">Restart</button>
+          <button id="btn-sound" class="hud-btn" title="Toggle Sound">🔊</button>
+          <button id="btn-vr" class="hud-btn vr-btn">Enter VR</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bottom Status & Carrying Banner -->
+    <div id="status-bar" class="hidden">
+      <div id="carrying-badge" class="carrying-badge hidden">
+        <span class="carrying-dot"></span>
+        <span id="carrying-text">Carrying: —</span>
+      </div>
+      <div id="status-message" class="status-message">
+        Click any waste to pick up!
+      </div>
+    </div>
+
+    <!-- Floating Feedback Toast -->
+    <div id="feedback-toast" class="feedback-toast hidden"></div>
+
+    <!-- End Game Modal -->
+    <div id="end-overlay" class="modal-overlay hidden">
+      <div class="modal-card end-card">
+        <div id="end-badge" class="badge-vr">GAME OVER</div>
+        <h2 id="end-title">OUT!</h2>
+        <p id="end-reason" class="subtitle">You dropped 2 wastes in the wrong dustbin.</p>
+
+        <div class="end-stats">
+          <div class="end-stat">
+            <span>Final Score</span>
+            <strong id="end-score">0</strong>
+          </div>
+          <div class="end-stat">
+            <span>Sorted</span>
+            <strong id="end-sorted">0 / 14</strong>
+          </div>
+          <div class="end-stat">
+            <span>Mistakes</span>
+            <strong id="end-mistakes">0 / 2</strong>
+          </div>
+          <div class="end-stat">
+            <span>Time Remaining</span>
+            <strong id="end-time">00:00</strong>
+          </div>
+        </div>
+
+        <button id="btn-restart" class="primary-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
