@@ -112,20 +112,6 @@ export const WASTE_DEFS = [
     file: './3D/paper_coffee_cup.glb',
     targetSize: 0.7,
   },
-  {
-    id: 'crumpled_paper',
-    name: 'Crumpled Paper',
-    category: 'inorganic',
-    file: './3D/crumpled_paper.glb',
-    targetSize: 0.72,
-  },
-  {
-    id: 'tissue_box',
-    name: 'Tissue Box',
-    category: 'inorganic',
-    file: './3D/paper_tissue_box.glb',
-    targetSize: 0.8,
-  },
 
   // E-Waste (Blue)
   {
